@@ -24,6 +24,9 @@ concurrency:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - uses: actions/checkout@v4
 
@@ -38,11 +41,10 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Android SDK kur
-        uses: android-actions/setup-android@v3
-
-      - name: SDK paketleri
-        run: sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;36.0.0"
+      - name: Android SDK paketleri
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          yes | sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;36.0.0"
 
       - name: Bağımlılıklar
         run: bun install
