@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* LIGHT TITANIUM THEME */
+    --bg-main: #F4F4F5;
+    --bg-secondary: #FFFFFF;
+    --bg-card: #FFFFFF;
+    --bg-elevated: #FAFAFA;
+
+    --text-main: #292B2E;
+    --text-secondary: #73777D;
+    --text-muted: #A3A6AA;
+
+    --border-subtle: #E5E6E8;
+    --border-strong: #D3D5D9;
+
+    --accent-primary: #FF650B;
+    --accent-secondary: #F59B38;
+    --accent-glow: rgba(255, 101, 11, 0.20);
+
+    --metallic-grey: #A6A8AB;
+    --metal-grey: #A6A8AB;
+
+    --state-success: #299B68;
+    --state-warning: #DB9A32;
+    --state-error: #D94E4E;
+
+    --surface-elevated: var(--bg-elevated);
+    --success-color: var(--state-success);
+    --warning-color: var(--state-warning);
+    --error-color: var(--state-error);
+  }
+
+  .dark {
+    /* DARK TITANIUM THEME */
+    --bg-main: #17191C;
+    --bg-secondary: #202328;
+    --bg-card: #25292E;
+    --bg-elevated: #303338;
+
+    --text-main: #F4F5F6;
+    --text-secondary: #A6ADB5;
+    --text-muted: #777F88;
+
+    --border-subtle: #3A3F46;
+    --border-strong: #4B525C;
+
+    --accent-primary: #FF650B;
+    --accent-secondary: #F59B38;
+    --accent-glow: rgba(255, 101, 11, 0.28);
+
+    --metallic-grey: #BFC2C7;
+    --metal-grey: #BFC2C7;
+
+    --state-success: #36B878;
+    --state-warning: #E9A23B;
+    --state-error: #E45D5D;
+
+    --surface-elevated: var(--bg-elevated);
+    --success-color: var(--state-success);
+    --warning-color: var(--state-warning);
+    --error-color: var(--state-error);
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    letter-spacing: -0.011em;
+    min-height: 100vh;
+  }
+
+  /* Distinctive Barlow Condensed Headline Typography */
+  .font-display {
+    font-family: "Barlow Condensed", sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* Body Inter Typography */
+  .font-body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  /* Tabular numbers for weights, reps, timer, and dates */
+  .tabular-numbers {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* TITANIUM DESIGN SYSTEM TOKENS & COMPONENTS                                  */
+/* -------------------------------------------------------------------------- */
+
+/* Titanium Pure Surface Cards */
+.titanium-card,
+.liquid-glass {
+  border-radius: 1rem; /* 16px balanced corner radius */
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.03), 0 4px 16px -2px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .titanium-card,
+.dark .liquid-glass {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45), 0 1px 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Subtle Secondary Glass / Elevated Surface */
+.titanium-elevated,
+.liquid-glass-subtle {
+  border-radius: 0.875rem; /* 14px */
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.dark .titanium-elevated,
+.dark .liquid-glass-subtle {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+/* -------------------------------------------------------------------------- */
+/* TACTILE TITANIUM BUTTONS (ORANGE ACCENT & METALLIC SURFACES)               */
+/* -------------------------------------------------------------------------- */
+
+.btn-liquid-primary,
+.btn-titanium-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.875rem;
+  background: linear-gradient(135deg, #FF650B 0%, #F59B38 100%);
+  color: #FFFFFF !important;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 4px 14px -1px rgba(255, 101, 11, 0.35);
+  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.btn-liquid-primary:hover,
+.btn-titanium-primary:hover {
+  background: linear-gradient(135deg, #E55500 0%, #FF650B 100%);
+  box-shadow: 0 6px 18px -1px rgba(255, 101, 11, 0.5);
+  transform: translateY(-0.5px);
+}
+
+.btn-liquid-primary:active,
+.btn-titanium-primary:active {
+  transform: scale(0.97) translateY(0);
+  box-shadow: 0 2px 6px -1px rgba(255, 101, 11, 0.25);
+}
+
+.btn-liquid-secondary,
+.btn-titanium-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.875rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+}
+
+.btn-liquid-secondary:hover,
+.btn-titanium-secondary:hover {
+  background: var(--bg-elevated);
+  border-color: rgba(255, 101, 11, 0.45);
+  color: #FF650B;
+  transform: translateY(-0.5px);
+}
+
+.btn-liquid-secondary:active,
+.btn-titanium-secondary:active {
+  transform: scale(0.97);
+}
+
+/* Subtle Technical Dotted Pattern for Titanium Athletic Mood */
+.titanium-dots-pattern {
+  background-image: radial-gradient(rgba(166, 168, 171, 0.22) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.dark .titanium-dots-pattern {
+  background-image: radial-gradient(rgba(119, 127, 136, 0.18) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* -------------------------------------------------------------------------- */
+/* SMOOTH TITANIUM SCROLLBARS                                                 */
+/* -------------------------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF650B;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

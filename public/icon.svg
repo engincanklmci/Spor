@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="titaniumBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#25292E"/>
+      <stop offset="100%" stop-color="#17191C"/>
+    </linearGradient>
+    <linearGradient id="metalI" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9CA3AF"/>
+      <stop offset="50%" stop-color="#4B5563"/>
+      <stop offset="100%" stop-color="#2D333B"/>
+    </linearGradient>
+    <linearGradient id="orangeSlash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF650B"/>
+      <stop offset="100%" stop-color="#F59B38"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="124" fill="#0B0C0E"/>
+  <rect x="44" y="44" width="424" height="424" rx="102" fill="url(#titaniumBg)" stroke="#3A3F46" stroke-width="4"/>
+  <!-- Upper & Lower Titanium I Monogram -->
+  <path d="M168 124h176l-40 36v74l-96 68v-142l-40-36z" fill="url(#metalI)"/>
+  <path d="M208 312l96-68v108l40 36H168l40-36v-40z" fill="url(#metalI)"/>
+  <!-- Dynamic Orange Diagonal Slash -->
+  <path d="M180 284L332 174v32L180 316v-32z" fill="url(#orangeSlash)"/>
+</svg>

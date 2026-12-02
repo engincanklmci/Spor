@@ -1,0 +1,8 @@
+{
+  "name": "spor",
+  "description": "IRON JOURNAL - Kişisel Antrenman ve Performans Günlüğü",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
