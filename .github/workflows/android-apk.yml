@@ -43,8 +43,17 @@ jobs:
 
       - name: Android SDK paketleri
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          SDKMANAGER="$(command -v sdkmanager || true)"
+          if [ -z "$SDKMANAGER" ]; then
+            SDKMANAGER="$(ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | sort -V | tail -1)"
+          fi
+          echo "sdkmanager: $SDKMANAGER"
+          test -x "$SDKMANAGER"
+          SDK_BIN="$(dirname "$SDKMANAGER")"
+          export PATH="$SDK_BIN:$ANDROID_HOME/platform-tools:$PATH"
+          (yes | sdkmanager --licenses) > /dev/null 2>&1 || true
           yes | sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;36.0.0"
+          ls "$ANDROID_HOME/platforms"
 
       - name: Bağımlılıklar
         run: bun install
