@@ -10,3 +10,4 @@ coverage/
 # Capacitor / Android (üretilen dosyalar)
 android/
 assets/
+public/src/assets/images/

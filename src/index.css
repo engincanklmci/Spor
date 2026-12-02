@@ -231,3 +231,69 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* -------------------------------------------------------------------------- */
+/* MOBİL / YEREL UYGULAMA DÜZELTMELERİ                                        */
+/* -------------------------------------------------------------------------- */
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  min-height: 100dvh;
+  overscroll-behavior-y: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Android çentik, durum çubuğu ve gesture çubuğu boşlukları */
+html.native .app-header {
+  padding-top: var(--safe-top);
+  height: auto;
+}
+
+html.native .app-main {
+  padding-left: calc(0.875rem + var(--safe-left));
+  padding-right: calc(0.875rem + var(--safe-right));
+  padding-bottom: calc(7.5rem + var(--safe-bottom));
+}
+
+html.native .app-dock {
+  bottom: calc(1rem + var(--safe-bottom));
+  max-width: calc(100vw - 1.5rem);
+}
+
+/* WebView'da backdrop-filter pahalıdır; kaydırma takılmasını önlemek için kapatılır */
+html.native *,
+html.native *::before,
+html.native *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html.native .app-header {
+  background-color: var(--bg-card) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

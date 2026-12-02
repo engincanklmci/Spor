@@ -51,7 +51,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, hasActi
   return (
     <>
       {/* Top App Bar */}
-      <header className="sticky top-0 z-30 w-full backdrop-blur-xl bg-[var(--bg-card)]/90 border-b border-[var(--border-subtle)] transition-colors shadow-xs">
+      <header className="app-header sticky top-0 z-30 w-full backdrop-blur-xl bg-[var(--bg-card)]/90 border-b border-[var(--border-subtle)] transition-colors shadow-xs">
         <div className="max-w-5xl mx-auto px-3.5 sm:px-6 h-16 flex items-center justify-between gap-2">
           {/* Refined Wordmark with Official Logo Emblem */}
           <div
@@ -157,7 +157,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, hasActi
       </header>
 
       {/* Floating Bottom Dock (Titanium Glass Pill - 5 Primary Tabs) */}
-      <nav className="fixed bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 max-w-[95vw]">
+      <nav className="app-dock fixed bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 max-w-[95vw]">
         <div className="flex items-center gap-1 sm:gap-1.5 p-1.5 rounded-2xl titanium-card shadow-[0_16px_40px_-10px_rgba(0,0,0,0.14)] dark:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.6)]">
           {navItems.map(item => {
             const Icon = item.icon;
@@ -194,4 +194,3 @@ export const Navbar: React.FC<NavbarProps> = ({ activeTab, setActiveTab, hasActi
     </>
   );
 };
-

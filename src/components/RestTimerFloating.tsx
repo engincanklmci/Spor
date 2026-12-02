@@ -115,7 +115,7 @@ export const RestTimerFloating: React.FC<RestTimerFloatingProps> = ({
 
   return (
     <div className="fixed top-20 right-3 sm:right-6 z-50 animate-in fade-in slide-in-from-top-2 duration-150 font-body">
-      <div className="w-[300px] sm:w-[320px] p-4.5 rounded-3xl titanium-card shadow-2xl text-[var(--text-main)] space-y-3">
+      <div className="w-[calc(100vw-1.5rem)] max-w-[320px] p-4.5 rounded-3xl titanium-card shadow-2xl text-[var(--text-main)] space-y-3">
         {/* Header */}
         <div className="flex items-center justify-between pb-1">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)]">

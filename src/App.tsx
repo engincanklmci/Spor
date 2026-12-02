@@ -199,7 +199,7 @@ function MainAppContent() {
       <OfflineIndicator />
 
       {/* Main View Port Container */}
-      <main className="flex-1 w-full max-w-5xl mx-auto px-3.5 sm:px-6 py-5 sm:py-7 relative z-10">
+      <main className="app-main flex-1 w-full max-w-5xl mx-auto px-3.5 sm:px-6 py-5 sm:py-7 relative z-10">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
@@ -277,4 +277,3 @@ export default function App() {
     </ThemeProvider>
   );
 }
-

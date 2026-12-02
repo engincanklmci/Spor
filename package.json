@@ -5,14 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "build": "vite build",
+    "build": "node scripts/prepare-images.mjs && vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "android:assets": "node scripts/make-native-assets.mjs && capacitor-assets generate --android --iconBackgroundColor '#17191C' --splashBackgroundColor '#17191C'",
-    "android:init": "vite build && cap add android && node scripts/make-native-assets.mjs && capacitor-assets generate --android",
-    "android:sync": "vite build && cap sync android",
-    "android:apk": "vite build && cap sync android && cd android && ./gradlew assembleDebug"
+    "android:init": "bun run build && bunx cap add android && node scripts/make-native-assets.mjs && capacitor-assets generate --android",
+    "android:sync": "bun run build && bunx cap sync android",
+    "android:apk": "bun run build && bunx cap sync android && cd android && ./gradlew assembleDebug",
+    "images": "node scripts/prepare-images.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^9.0.0",
